@@ -7,8 +7,8 @@
     "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["nodejs", "express", "mysql", "crud", "rest-api"],
+  "author": "Aviral Kesari",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
