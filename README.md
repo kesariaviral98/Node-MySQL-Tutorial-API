@@ -13,8 +13,7 @@ A simple backend CRUD API built with Node.js, Express, and MySQL.
 
 - Node.js
 - Express
-- MySQL
-- mysql2
+- MySQL / mysql2
 
 ## Project Structure
 
@@ -27,7 +26,8 @@ A simple backend CRUD API built with Node.js, Express, and MySQL.
 │   └── routes/
 ├── server.js
 ├── package.json
-└── package-lock.json
+├── .env.example
+└── .editorconfig
 ```
 
 ## API Endpoints
@@ -63,6 +63,8 @@ module.exports = {
   DB: "testdb"
 };
 ```
+
+A reference for all config values is available in `.env.example`.
 
 Make sure your MySQL server is running and the target database already exists.
 
@@ -100,29 +102,7 @@ curl -X POST http://localhost:8080/api/tutorials \
   }'
 ```
 
-## Publish To GitHub Without Affecting GitLab
-
-Your current GitLab remote can stay as `origin`. Add GitHub as a second remote:
-
-```bash
-git remote add github git@github.com:<your-username>/node-mysql-api.git
-```
-
-Verify remotes:
-
-```bash
-git remote -v
-```
-
-Push to GitHub:
-
-```bash
-git push -u github main
-```
-
-This keeps GitLab untouched because `origin` still points to GitLab.
-
 ## Notes
 
-- `node_modules` should not be committed; `.gitignore` now excludes it for future commits.
-- Database credentials are currently stored in `app/config/db.config.js`. Moving them to environment variables would be a good next improvement.
+- `node_modules` is excluded via `.gitignore` and should not be committed.
+- Database credentials are stored in `app/config/db.config.js`. Moving them to environment variables (e.g. with `dotenv`) is a recommended next step — see `.env.example` for the expected keys.
